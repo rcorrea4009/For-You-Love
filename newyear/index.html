@@ -9,7 +9,7 @@
 <meta property="og:description" content="I made you a little something. Open it.">
 <title>Happy New Year, my love</title>
 <style>
-@font-face{font-family:Script;src:url(fonts/oleo-script-latin-700-normal.woff2)}
+@font-face{font-family:Script;src:url(fonts/pacifico-latin-400-normal.woff2)}
 @font-face{font-family:Block;src:url(fonts/dela-gothic-one-latin-400-normal.woff2)}
 @font-face{font-family:Hand;src:url(fonts/caveat-latin-600-normal.woff2)}
 @font-face{font-family:Type;src:url(fonts/courier-prime-latin-400-normal.woff2)}
@@ -78,6 +78,57 @@ h2{font-size:clamp(40px,12.5vw,54px)}
 .text{text-align:left;font-size:16px;line-height:1.55}.text p{margin-bottom:1.1em}
 .text .big{font-family:Script;font-size:34px;line-height:1.1;color:var(--red);margin:.2em 0 .5em}
 .text .sig{font-family:Hand;font-size:26px;line-height:1.15;margin:0}
+/* --- lace & letters look --- */
+:root{--blush:#eeb4a8;--cream:#fff3e6}
+body{background-color:var(--wine);background-image:linear-gradient(90deg,rgba(238,180,168,.07) 50%,transparent 50%),linear-gradient(rgba(238,180,168,.07) 50%,transparent 50%);background-size:44px 44px}
+h1,h2{line-height:1.25}h2{font-size:clamp(34px,10.4vw,44px)}
+.card{position:relative;padding:48px 34px}
+.card::after{content:"";position:absolute;inset:19px;border:2px dashed var(--blush);border-radius:16px;pointer-events:none}
+.star{background:none;width:64px;height:60px;border-radius:14px}.star svg{width:54px;fill:var(--blush)}
+.star.dark{background:none;margin-top:18px}.star.dark svg{fill:var(--red)}
+.hello h1{font-size:clamp(46px,14.5vw,62px);line-height:1.16}
+.hello .yr{margin-top:8px;font-size:28px}
+.env{position:relative;width:250px;height:160px;margin-top:64px;display:block}
+.env>*{position:absolute;display:block}
+.env .back{inset:0;background:#5a0f1a;border-radius:10px}
+.env .slip{left:18px;right:18px;top:12px;height:130px;background:var(--cream);border-radius:6px;font-family:Hand;font-size:23px;padding-top:12px;transition:transform .6s .35s}
+.env .front{inset:0;border-radius:10px;background:linear-gradient(140deg,#a03a45,#7a1c28);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env .flap{left:0;right:0;top:0;height:98px;background:#8d2b35;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .4s;filter:brightness(1.12)}
+.env .seal{left:50%;top:62px;width:62px;margin-left:-31px;transition:opacity .2s;animation:beat 1.6s 1.2s infinite}
+.env .seal svg{display:block;fill:var(--blush);stroke:var(--cream);stroke-width:1}
+.env.open .flap{transform:scaleY(-.75);z-index:0}
+.env.open .slip{transform:translateY(-62px)}
+.env.open .seal{opacity:0}
+.tapme{font-family:Hand;font-size:20px;margin-top:12px}
+.grid{gap:20px}
+.tile{border-radius:0;box-shadow:none;background:radial-gradient(circle at 6px 6px,transparent 4px,var(--cream) 4.5px) -6px -6px/12px 12px;padding:9px;font-size:54px;transform:rotate(-3deg)}
+.tile{background:var(--cream);}
+.tile em{font-style:normal;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--red);color:var(--cream)}
+.tile:nth-child(2){transform:rotate(2deg)}.tile:nth-child(3){transform:rotate(2.5deg)}.tile:nth-child(4){transform:rotate(-2deg)}
+.tile:nth-child(2) em,.tile:nth-child(3) em{background:var(--blush);color:var(--deep)}
+.tile:active{transform:scale(.95);box-shadow:none}
+.box{background:var(--cream);color:var(--deep);border:2px solid var(--blush);border-radius:20px;padding:12px 10px}
+.box p{background:none;padding:2px;font-size:22px;color:var(--red)}
+.box:nth-child(2),.box:nth-child(3){background:var(--blush)}.box:nth-child(2) p,.box:nth-child(3) p{color:var(--deep)}
+.box.b{background:var(--red);border-color:var(--red);color:var(--cream)}
+.song{border-radius:23px;background:var(--cream)}
+.frame{position:relative;background:var(--cream);color:var(--deep);padding:12px 12px 10px;transform:rotate(-2deg);margin-top:8px;box-shadow:0 5px 14px rgba(74,16,25,.28)}
+.frame.r{transform:rotate(2deg)}
+.frame::before{content:"";position:absolute;z-index:1;left:50%;top:-13px;width:88px;height:26px;margin-left:-44px;background:rgba(181,112,105,.72);transform:rotate(-3deg)}
+.frame img{border:0}
+.swap{animation:fade .45s both}@keyframes fade{from{opacity:0}}
+.arrow{background:var(--red)}
+.list{gap:0}
+.goal,.goal:nth-child(even){background:none;color:var(--deep);border-radius:0;border-bottom:2px solid var(--blush);padding:6px 4px;font-size:21px;min-height:46px}
+.goal i,.goal[aria-pressed=true] i{border:0;background:none}
+.goal svg{width:27px;opacity:1;stroke:var(--red);stroke-width:2}.goal[aria-pressed=true] svg{fill:var(--red)}
+.player{border-radius:50px 20px 20px 50px;background:var(--blush);color:var(--deep);padding:10px 16px 10px 10px}
+.disc{border-color:var(--deep)}
+.letter .card{padding:52px 36px 60px}
+.text .big{font-size:32px;line-height:1.3}
+.env .flap{z-index:2}.env .seal{z-index:3}
+#note h2{font-size:clamp(28px,8.8vw,38px)}
+.show{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -86,23 +137,23 @@ h2{font-size:clamp(40px,12.5vw,54px)}
 <main>
 
 <section class="page hello" id="hello"><div class="card">
-  <svg class="rays" viewBox="0 0 120 56" aria-hidden="true"><path d="M60 6l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" stroke="none"/><path d="M28 14l-8-6M92 14l8-6M22 30H10M98 30h12"/></svg>
-  <h1 style="--i:1">happy<br>new<br>year</h1><div class="yr" style="--i:2">2027</div>
-  <button class="star dark pulse" data-go="note" aria-label="Open"></button>
+  <h1 style="--i:1">happy<br>new year</h1><div class="yr" style="--i:2">2027</div>
+  <button class="env" id="env" style="--i:3" aria-label="Open the envelope"><span class="back"></span><span class="flap"></span><span class="slip">for you, my love</span><span class="front"></span><span class="seal"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12 2 8.2 2 5.2 4.2 3 7 3c2 0 3.900 1.100 5 3 1.100-1.900 3-3 5-3 2.800 0 5 2.200 5 5.200 0 3.800-3 7.300-10 12.800z"/></svg></span></button>
+  <p class="tapme" style="--i:4">tap to open</p>
 </div></section>
 
 <section class="page" id="note" hidden><div class="card">
-  <h2 style="font-size:clamp(34px,10.4vw,46px)">Happy New Year,<br>my love!</h2><div id="typed"></div>
+  <h2>Happy New Year,<br>my love!</h2><div id="typed"></div>
   <button class="star dark" data-go="gifts" aria-label="See your gifts"></button>
 </div></section>
 
 <section class="page" id="gifts" hidden><div class="card">
   <h1 class="gifts">GIFTS</h1><p class="sub">another year, still you</p>
   <div class="grid" style="--i:2">
-    <button class="tile" data-go="wrapped">2<span>us, wrapped</span></button>
-    <button class="tile" data-go="photos">0<span>our photos</span></button>
-    <button class="tile" data-go="bucket">2<span>our plans</span></button>
-    <button class="tile" data-go="letter">7<span>your letter</span></button>
+    <button class="tile" data-go="wrapped"><em>2<span>us, wrapped</span></em></button>
+    <button class="tile" data-go="photos"><em>0<span>our photos</span></em></button>
+    <button class="tile" data-go="bucket"><em>2<span>our plans</span></em></button>
+    <button class="tile" data-go="letter"><em>7<span>your letter</span></em></button>
   </div>
 </div></section>
 
@@ -173,21 +224,25 @@ const SONGS = [
   ['Sweater Weather','The Neighbourhood - Sweater Weather (Official Video) - TheNeighbourhoodVEVO.mp3']];
 /* ----------------------------- */
 const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.querySelectorAll('.star').forEach(b=>b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.2L12 18l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z"/></svg>');
+document.querySelectorAll('.star').forEach(b=>b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.2 2 5.2 4.2 3 7 3c2 0 3.900 1.100 5 3 1.100-1.900 3-3 5-3 2.800 0 5 2.200 5 5.200 0 3.800-3 7.300-10 12.800z"/></svg>');
 
-// torn zigzag paper edge, stable between resizes
-const rnd=n=>{const x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x)};
-function tear(el){
+// scalloped lace edge
+function lace(el){
   const w=el.offsetWidth,h=el.offsetHeight;if(!w)return;
-  const p=[],nx=Math.round(w/20),ny=Math.round(h/22);
-  for(let i=0;i<nx;i++)p.push([i/nx*w+4,i%2?12+rnd(i)*4:rnd(i)*5]);
-  for(let i=0;i<ny;i++)p.push([w-(i%2?13:rnd(i+50)*4),i/ny*h+4]);
-  for(let i=nx;i>0;i--)p.push([i/nx*w-4,h-(i%2?12+rnd(i+90)*4:rnd(i+90)*5)]);
-  for(let i=ny;i>0;i--)p.push([i%2?13:rnd(i+130)*4,i/ny*h-4]);
-  el.style.clipPath='polygon('+p.map(a=>a[0].toFixed(1)+'px '+a[1].toFixed(1)+'px').join()+')';
+  const nx=Math.round((w-16)/22),ny=Math.round((h-16)/22),dx=(w-16)/nx,dy=(h-16)/ny;
+  let d='M8 8';const a=(x,y,s)=>d+=`a${s/2} ${s/2} 0 0 1 ${x} ${y}`;
+  for(let i=0;i<nx;i++)a(dx,0,dx);for(let i=0;i<ny;i++)a(0,dy,dy);
+  for(let i=0;i<nx;i++)a(-dx,0,dx);for(let i=0;i<ny;i++)a(0,-dy,dy);
+  el.style.clipPath=`path("${d}z")`;
 }
-const ro=new ResizeObserver(es=>es.forEach(e=>tear(e.target)));
-document.querySelectorAll('.card').forEach(c=>ro.observe(c));
+// postage stamp edge
+function stamp(el){
+  const w=el.offsetWidth;if(!w)return;const n=11,s=w/n;let d='M0 0';
+  [[1,0],[0,1],[-1,0],[0,-1]].forEach(([x,y])=>{for(let i=0;i<n;i++)d+=i%2?`a${s/2} ${s/2} 0 0 0 ${x*s} ${y*s}`:`l${x*s} ${y*s}`});
+  el.style.clipPath=`path("${d}z")`;
+}
+const ro=new ResizeObserver(es=>es.forEach(e=>e.target.matches(".tile")?stamp(e.target):lace(e.target)));
+document.querySelectorAll('.card,.tile').forEach(c=>ro.observe(c));
 
 let timer;
 function type(){
@@ -202,12 +257,14 @@ function go(id){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 
+$('#env').onclick=()=>{const e=$('#env');if(e.classList.contains('open'))return;e.classList.add('open');setTimeout(()=>go('note'),calm?0:1300)};
+
 // photos
 let n=0;
 $('#dots').innerHTML=PHOTOS.map(()=>'<i></i>').join('');
 function photo(d){
   n=(n+d+PHOTOS.length)%PHOTOS.length;const [s,c,a]=PHOTOS[n];
-  const f=$('#frame');f.classList.remove('swap');void f.offsetWidth;f.classList.add('swap');
+  const f=$('#frame');f.classList.remove('swap');void f.offsetWidth;f.classList.add('swap');f.classList.toggle('r',n%2);
   $('#pic').src=s;$('#pic').alt=a;$('#cap').innerText=c;
   [...$('#dots').children].forEach((x,i)=>x.classList.toggle('on',i===n));
 }
@@ -219,7 +276,7 @@ $('#frame').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-
 let done=[];try{done=JSON.parse(localStorage.getItem('ny27'))||[]}catch(e){}
 GOALS.forEach((g,i)=>{
   const b=document.createElement('button');b.className='goal';b.setAttribute('aria-pressed',done.includes(i));
-  b.innerHTML='<span></span><i><svg viewBox="0 0 24 24"><path d="M5 13l5 5 9-11"/></svg></i>';b.firstChild.textContent=g;
+  b.innerHTML='<span></span><i><svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12 2 8.2 2 5.2 4.2 3 7 3c2 0 3.900 1.100 5 3 1.100-1.900 3-3 5-3 2.800 0 5 2.200 5 5.200 0 3.800-3 7.300-10 12.800z"/></svg></i>';b.firstChild.textContent=g;
   b.onclick=()=>{done=done.includes(i)?done.filter(x=>x!==i):[...done,i];b.setAttribute('aria-pressed',done.includes(i));try{localStorage.setItem('ny27',JSON.stringify(done))}catch(e){}};
   $('#list').append(b);
 });
@@ -242,7 +299,7 @@ $('#player').onclick=()=>play(0);
 // drifting glow
 const c=$('#dust'),g=c.getContext('2d');let P=[];
 function size(){c.width=innerWidth;c.height=innerHeight;P=Array.from({length:34},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:3+Math.random()*13,v:.1+Math.random()*.3,a:.05+Math.random()*.13}));draw()}
-function draw(){g.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y-=p.v;if(p.y<-20)p.y=c.height+20;g.fillStyle=`rgba(190,70,80,${p.a})`;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()})}
+function draw(){g.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y-=p.v;if(p.y<-20)p.y=c.height+20;g.fillStyle=`rgba(190,70,80,${p.a})`;g.beginPath();const s=p.r/9;g.setTransform(s,0,0,s,p.x,p.y);g.moveTo(0,9);g.bezierCurveTo(-20,-4,-9,-17,0,-7);g.bezierCurveTo(9,-17,20,-4,0,9);g.setTransform(1,0,0,1,0,0);g.fill()})}
 addEventListener('resize',size);size();if(!calm)(function f(){draw();requestAnimationFrame(f)})();
 </script>
 </body>
